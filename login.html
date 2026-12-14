@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk | SIPAFKA</title>
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/phosphor/regular/style.css">
+  <link rel="stylesheet" href="assets/vendor/phosphor/fill/style.css">
+  <link rel="stylesheet" href="assets/vendor/phosphor/bold/style.css">
+  <link rel="stylesheet" href="assets/vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="assets/vendor/aos/aos.css">
+  <link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/vendor/tippy/tippy.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+  <main class="login-wrap">
+    <section class="login-visual">
+      <div class="login-slides" id="loginSlides" aria-hidden="true"></div>
+      <a class="brand" href="index.html">
+        <img src="assets/img/sipafka.png" data-fallback="assets/img/sipafka.png" alt="Logo" width="40" height="40">
+        <img src="assets/img/logo.png" data-fallback="assets/img/logo-default.svg" alt="Logo" width="40" height="40">
+        <span>SIPAFKA<small>SISTEM PEMINJAMAN FASILITAS KAMPUS</small></span>
+      </a>
+      <p>Kelola pengajuan, fasilitas, dan jadwal peminjaman kampus.</p>
+    </section>
+    <section class="login-panel">
+      <a class="back" href="index.html"><i class="ph-bold ph-arrow-left"></i> Kembali ke beranda</a>
+      <h1>Masuk</h1>
+      <p class="muted">Khusus Admin pengelola fasilitas.</p>
+      <div id="loginError" class="alert" role="alert" hidden></div>
+      <form id="loginForm" novalidate>
+        <label class="field"><span>Nama pengguna</span><input name="username" autocomplete="username"><small class="error"></small></label>
+        <label class="field"><span>Kata sandi</span>
+          <span class="with-btn"><input type="password" name="password" autocomplete="current-password"><button type="button" class="icon-btn" id="togglePass" aria-label="Tampilkan kata sandi" data-tip="Tampilkan kata sandi"><i class="ph ph-eye"></i></button></span>
+          <small class="error"></small></label>
+        <button class="btn btn-primary btn-block"><i class="ph-bold ph-sign-in"></i> Masuk</button>
+      </form>
+    </section>
+  </main>
+  <script src="assets/vendor/lenis/lenis.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/popper/popper.min.js"></script>
+  <script src="assets/vendor/tippy/tippy-bundle.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

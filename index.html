@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIPAFKA | SISTEM PEMINJAMAN FASILITAS KAMPUS</title>
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/phosphor/regular/style.css">
+  <link rel="stylesheet" href="assets/vendor/phosphor/fill/style.css">
+  <link rel="stylesheet" href="assets/vendor/phosphor/bold/style.css">
+  <link rel="stylesheet" href="assets/vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="assets/vendor/aos/aos.css">
+  <link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/vendor/tippy/tippy.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a class="skip" href="#main">Lompat ke konten</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/sipafka.png" data-fallback="assets/img/sipafka.png" alt="Logo" width="40" height="40">
+        <img src="assets/img/logo.png" data-fallback="assets/img/logo-default.svg" alt="Logo" width="40" height="40">
+        <span>SIPAFKA<small>SISTEM PEMINJAMAN FASILITAS KAMPUS</small></span>
+      </a>
+      <button class="icon-btn menu-btn" aria-label="Buka menu" aria-expanded="false" aria-controls="nav"><i
+          class="ph ph-list"></i></button>
+      <nav id="nav" class="nav" aria-label="Navigasi utama">
+        <a href="#beranda">Beranda</a>
+        <a href="#fasilitas">Fasilitas</a>
+        <a href="#cara">Cara Pinjam</a>
+        <a href="#formulir">Formulir</a>
+        <a href="#bantuan">Bantuan</a>
+        <span id="navUser" class="nav-user"></span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="beranda" class="hero">
+      <div class="container">
+        <div class="hero-head" data-aos="fade-up">
+          <div>
+            <h1>SATU PINTU UNTUK SELURUH KEBUTUHAN <em>FASILITAS KAMPUS.</em></h1>
+            
+            <p class="lead">Temukan ruang, laboratorium, peralatan, dan fasilitas olahraga. Periksa ketersediaannya, lalu ajukan peminjaman secara terpusat.</p>
+          </div>
+          <div class="hero-cta">
+            <div class="actions">
+              <a class="btn btn-accent" href="#formulir"><i class="ph-bold ph-calendar-plus"></i> Ajukan peminjaman</a>
+              <a class="btn btn-outline-light" href="#fasilitas">Jelajahi fasilitas <i class="ph-bold ph-arrow-right"></i></a>
+            </div>
+            <p class="hero-note"><i class="ph-fill ph-check-circle"></i> Informasi fasilitas dan pengajuan dalam satu tempat.</p>
+          </div>
+        </div>
+
+        <div class="hero-board" data-aos="fade-up" data-aos-delay="100" role="region" aria-label="Ringkasan ketersediaan fasilitas">
+          <div class="board-head">
+            <div>
+              <span class="visual-kicker">RINGKASAN FASILITAS</span>
+              <h2>Ketersediaan fasilitas hari ini</h2>
+            </div>
+            <div class="board-stats">
+              <div><strong id="heroTotal">0</strong><span>Total fasilitas</span></div>
+              <div><strong id="heroAvailable">0</strong><span>Tersedia</span></div>
+            </div>
+          </div>
+          <div class="hero-facility-list" id="heroPreview" aria-live="polite"></div>
+          <div class="board-foot">
+            <span><i class="ph-fill ph-info"></i> Status mengikuti data fasilitas yang tercatat.</span>
+            <a href="#fasilitas">Lihat semua <i class="ph ph-arrow-up-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-bottom-line" aria-hidden="true"></div>
+    </section>
+
+    <section class="section" aria-labelledby="ringkasanJudul">
+      <div class="container">
+        <header class="section-head" data-aos="fade-up">
+          <h2 id="ringkasanJudul">Ringkasan fasilitas</h2>
+          <p>Kondisi fasilitas kampus hari ini.</p>
+        </header>
+        <div id="stats" class="stats" data-aos="fade-up"></div>
+        <div class="swiper highlight" data-aos="fade-up">
+          <div class="swiper-wrapper" id="highlight"></div>
+          <div class="swiper-pagination"></div>
+          <div class="swiper-controls">
+            <button type="button" class="icon-btn hl-prev" aria-label="Sebelumnya"><i
+                class="ph-bold ph-caret-left"></i></button>
+            <button type="button" class="icon-btn hl-toggle" aria-label="Jeda geser otomatis"><i
+                class="ph-bold ph-pause"></i></button>
+            <button type="button" class="icon-btn hl-next" aria-label="Berikutnya"><i
+                class="ph-bold ph-caret-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fasilitas" class="section section-alt">
+      <div class="container">
+        <header class="section-head" data-aos="fade-up">
+          <h2>Katalog fasilitas</h2>
+          <p>Cari berdasarkan nama, lalu saring menurut kategori atau status.</p>
+        </header>
+        <div class="toolbar" role="search">
+          <label class="search"><i class="ph ph-magnifying-glass"></i>
+            <input type="search" id="search" placeholder="Cari nama fasilitas…  (tekan /)"
+              aria-label="Cari nama fasilitas">
+          </label>
+          <select id="filterStatus" aria-label="Saring berdasarkan status">
+            <option value="">Semua status</option>
+            <option value="tersedia">Tersedia</option>
+            <option value="dipakai">Dipakai hari ini</option>
+            <option value="perawatan">Perawatan</option>
+          </select>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Saring berdasarkan kategori"></div>
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+        <div class="grid" id="catalog"></div>
+      </div>
+    </section>
+
+    <section id="cara" class="section">
+      <div class="container">
+        <header class="section-head" data-aos="fade-up">
+          <h2>Cara meminjam</h2>
+          <p>Empat langkah dari memilih sampai mengembalikan.</p>
+        </header>
+        <ol class="steps">
+          <li data-aos="fade-up"><i class="ph-fill ph-magnifying-glass"></i>
+            <h3>Cek ketersediaan</h3>
+            <p>Buka detail fasilitas dan lihat jadwal pada tanggal yang diinginkan.</p>
+          </li>
+          <li data-aos="fade-up" data-aos-delay="80"><i class="ph-fill ph-note-pencil"></i>
+            <h3>Isi formulir</h3>
+            <p>Lengkapi data peminjam, waktu, dan keperluan.</p>
+          </li>
+          <li data-aos="fade-up" data-aos-delay="160"><i class="ph-fill ph-seal-check"></i>
+            <h3>Tunggu persetujuan</h3>
+            <p>Admin meninjau pengajuan. Statusnya tampil di ringkasan pengajuan.</p>
+          </li>
+          <li data-aos="fade-up" data-aos-delay="240"><i class="ph-fill ph-arrow-u-down-left"></i>
+            <h3>Pakai dan kembalikan</h3>
+            <p>Tunjukkan bukti pengajuan, lalu kembalikan tepat waktu.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="formulir" class="section section-alt">
+      <div class="container form-grid">
+        <div class="card form-card" data-aos="fade-up">
+          <h2>Formulir peminjaman</h2>
+          <p class="muted">Semua kolom wajib diisi. Isian tersimpan sebagai draf selama tab ini terbuka.</p>
+          <div id="roleHint" class="hint"></div>
+          <div id="formErrors" class="alert" role="alert" hidden></div>
+          <form id="bookingForm" novalidate>
+            <div class="row">
+              <label class="field"><span>Nama peminjam</span><input name="name" autocomplete="name"
+                  placeholder="Nama lengkap"><small class="error"></small></label>
+              <label class="field"><span>NIM</span><input name="nim" inputmode="numeric"
+                  placeholder="Contoh: 231011700001"><small class="error"></small></label>
+            </div>
+            <label class="field"><span>Fasilitas</span><select name="facilityId"></select><small
+                class="error"></small></label>
+            <div class="row three">
+              <label class="field"><span>Tanggal peminjaman</span><input type="date" name="date"><small
+                  class="error"></small></label>
+              <label class="field"><span>Jam mulai</span><select name="start"></select><small
+                  class="error"></small></label>
+              <label class="field"><span>Jam selesai</span><select name="end"></select><small
+                  class="error"></small></label>
+            </div>
+            <label class="field"><span id="amountLabel">Jumlah peserta</span><input type="number" name="amount" min="1"
+                inputmode="numeric"><small class="error"></small></label>
+            <label class="field"><span>Keperluan</span><textarea name="purpose" rows="3" maxlength="200"
+                placeholder="Contoh: Rapat persiapan kegiatan himpunan"></textarea><span class="counter"
+                id="counter">0/200</span><small class="error"></small></label>
+            <div class="actions">
+              <button type="button" class="btn btn-ghost" id="clearForm"><i class="ph ph-eraser"></i> Kosongkan</button>
+              <button type="submit" class="btn btn-primary" id="submitBtn"><i class="ph-bold ph-paper-plane-tilt"></i>
+                Kirim pengajuan</button>
+            </div>
+          </form>
+        </div>
+        <aside class="side">
+          <div class="card" id="preview" aria-live="polite"></div>
+          <div class="card" id="summaryCard" tabindex="-1">
+            <h3><i class="ph-fill ph-receipt"></i> Ringkasan pengajuan</h3>
+            <div id="summary"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="bantuan" class="section section-alt">
+      <div class="container narrow">
+        <header class="section-head" data-aos="fade-up">
+          <h2>Bantuan</h2>
+          <p>Pertanyaan yang sering diajukan.</p>
+        </header>
+        <div class="faq" data-aos="fade-up">
+          <details>
+            <summary>Apakah harus masuk akun?</summary>
+            <p>Tidak. Peminjam cukup mengisi formulir. Akun hanya dipakai Admin untuk menyetujui dan mengelola peminjaman.</p>
+          </details>
+          <details>
+            <summary>Kenapa jadwal saya dianggap bentrok?</summary>
+            <p>Sudah ada pengajuan lain yang disetujui pada jam tersebut. Buka detail fasilitas untuk melihat jam yang
+              terpakai.</p>
+          </details>
+          <details>
+            <summary>Berapa lama dan sejauh apa bisa meminjam?</summary>
+            <p>Maksimal 4 jam per pengajuan, paling jauh 14 hari ke depan, dan 2 unit untuk peralatan.</p>
+          </details>
+          <details>
+            <summary>Bagaimana membatalkan pengajuan?</summary>
+            <p>Catat nomor pengajuan, lalu hubungi Admin di Ruang Sarpras untuk membatalkannya.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><strong>SIPAFKA</strong>
+        <p>SISTEM PEMINJAMAN FASILITAS KAMPUS</p>
+        <small>Dikembangkan oleh <b>Ahmad Rijal Maulidina</b></small>
+      </div>
+      <div>
+        <p><i class="ph ph-clock"></i> Jam operasional 07.00–21.00</p>
+        <p><i class="ph ph-map-pin"></i> Ruang Sarpras, Gedung A</p>
+      </div>
+    </div>
+  </footer>
+  <a href="#beranda" class="to-top" aria-label="Kembali ke atas" data-tip="Kembali ke atas"><i
+      class="ph-bold ph-arrow-up"></i></a>
+  <script src="assets/vendor/lenis/lenis.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/popper/popper.min.js"></script>
+  <script src="assets/vendor/tippy/tippy-bundle.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+
+</html>

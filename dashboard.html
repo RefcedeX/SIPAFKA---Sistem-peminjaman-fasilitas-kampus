@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | SIPAFKA</title>
+  <link rel="icon" href="assets/img/logo-default.svg">
+  <link rel="stylesheet" href="assets/vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/phosphor/regular/style.css">
+  <link rel="stylesheet" href="assets/vendor/phosphor/fill/style.css">
+  <link rel="stylesheet" href="assets/vendor/phosphor/bold/style.css">
+  <link rel="stylesheet" href="assets/vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="assets/vendor/aos/aos.css">
+  <link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/vendor/tippy/tippy.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dash">
+  <a class="skip" href="#view">Lompat ke konten</a>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="index.html">
+        <img src="assets/img/logo.png" data-fallback="assets/img/logo-default.svg" alt="Logo" width="40" height="40">
+        <span>SIPAFKA<small>Sistem Peminjaman Fasilitas Kampus</small></span>
+      </a>
+    <nav id="menu" aria-label="Menu dashboard"></nav>
+    <button type="button" class="btn btn-outline-light btn-block" id="logout"><i class="ph ph-sign-out"></i> Keluar</button>
+  </aside>
+  <div class="dash-main">
+    <header class="dash-head">
+      <button type="button" class="icon-btn menu-btn" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar"><i class="ph ph-list"></i></button>
+      <h1 id="viewTitle">Dashboard</h1>
+      <div id="userChip" class="user-chip"></div>
+    </header>
+    <main id="view" tabindex="-1"></main>
+  </div>
+  <div id="printArea"></div>
+  <script src="assets/vendor/lenis/lenis.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/popper/popper.min.js"></script>
+  <script src="assets/vendor/tippy/tippy-bundle.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
